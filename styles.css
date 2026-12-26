@@ -190,7 +190,7 @@ button.danger {
 
 /* footer */
 .app-foot { text-align: center; margin-top: 14px; }
-.app-foot button { margin: 4px; }
+.app-foot button { margin: 4px; min-height: 44px; padding: 0 14px; }
 .app-foot p { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
 
 .storage-warning {
