@@ -114,6 +114,7 @@ const SEED_QUOTES = [
 function seedDemo() {
   const leadIdMap = {};
   for (const s of SEED_LEADS) {
+    if (leads.some((l) => l.name === s.name)) continue; // loading twice must not duplicate
     const id = makeId();
     leadIdMap[s.name] = id;
     leads.push({ id, name: s.name, area: s.area || "", source: s.source, budget: s.budget || "", note: s.note || "", status: s.status, createdAt: today() });
@@ -413,5 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
     w.textContent = "警告：此瀏覽器無法使用 localStorage，資料不會保存。";
     document.querySelector(".app").prepend(w);
   }
-  renderAll();
+  // First visit: show the sample pipeline. A cleared list stays cleared (the key exists).
+  if (storageOk && localStorage.getItem(STORAGE_KEY) === null) seedDemo();
+  else renderAll();
 });
